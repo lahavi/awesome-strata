@@ -60,6 +60,7 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Inkling-2-Mini-Strata](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) - Official SQ-10, SQ-15, and SQ-20 packs for Thinking Machines' Inkling 2 Mini.
 - [Hy4-Flash-Strata](https://huggingface.co/strata-engine/Hy4-Flash-Strata) - Official packs for Tencent Hy4-Flash, sized by system RAM.
 - [Inkling-2-Mini-DFlash2](https://huggingface.co/strata-engine/Inkling-2-Mini-DFlash2) - The official draft model for faster Inkling 2 Mini decoding.
+- [Ling-3.2-Air-Strata](https://huggingface.co/strata-engine/Ling-3.2-Air-Strata) - The official pack for Ant Group's 124B Ling-3.2-Air, for Strata 0.2.25 or newer.
 - [Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata](https://huggingface.co/Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata) - A community pack with NVFP4 routed experts for NVIDIA cards.
 - [GLM-5.3-Flash-Strata-Q2Q3-Experts](https://huggingface.co/lte-ai/GLM-5.3-Flash-Strata-Q2Q3-Experts) - GLM-5.3-Flash weights for the lighttransport fork.
 
@@ -74,7 +75,9 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Deploying on 4x RTX 4090 under WSL2](https://qiita.com/engchina/items/118e0b3b96f848ca2b93) - A source build through to benchmarks, including parallel serving and MTP against DFlash2, in Japanese.
 - [Running Strata in Docker on a 12 GB GPU](https://note.com/soul_alchemy/n/ndb294e988ab6) - An RTX 3080 Ti under Docker and WSL2, with expert-cache hit rates and the effect of async adaptation, in Japanese.
 - [Strata optimization notes for Qwen3.8-Flash-Next](https://arca.live/b/alpaca/190132029) - Fixing poor Korean output through the draft vocabulary, plus PCIe tuning tips, in Korean.
-- [Qwen4-35B-A3B on an RTX 4070 Laptop](https://github.com/Sisyphbaous-DT-Project/qwen4-35b-a3b-strata-4070laptop) - An 8 GB laptop running 512K context with INT8 KV cache and patches, with full test data, in Chinese.
+- [Qwen4-35B-A3B on an RTX 4070 Laptop](https://github.com/Sisyphbaous-DT-Project/qwen4-35b-a3b-8gb-vram-512k-146toks) - An 8 GB laptop running 512K context with INT8 KV cache and patches, with full test data, in Chinese.
+- [Strata on V100-SXM2](https://github.com/jiangrun0213/strata-v100-notes) - Building for Volta and running Flash-Next on two NVLinked V100s, plus Qwen4 with DFlash2 on one V100 and MTP against DFlash2 on four RTX 3080s, in Chinese.
+- [strata-qwen4-35b-a3b-cookbook](https://github.com/an94-code/strata-qwen4-35b-a3b-cookbook) - Repeated Qwen4 measurements on an RTX 4080 Laptop plus an external 2080 Ti, including where the prompt cache stops helping.
 
 ## Benchmarks and Reviews
 
@@ -93,6 +96,8 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Running Qwen4 on Strata: 8 pitfalls](https://www.sina.cn/weibo/detail/5372676713481093.html) - Same-machine decode against llama.cpp, with a corrected inflated result, in Chinese.
 - [Making a lab assistant out of a local Qwen 3.8](https://habr.com/ru/articles/1105356/) - A 16 GB card at 512K context on real lab-agent tasks, with tool-call error counts, in Russian.
 - [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) - A benchmark matrix of quantization, GPU, and engine.
+- [Qwen4 in Strata vs llama.cpp](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4/) - Prefill, decode, and end-to-end times on one RTX 5090 at 44K and 176K tokens, finding where each engine wins.
+- [A 1M-token local LLM on an RTX 4070](https://note.com/fika_semla/n/n7a5545d71e54) - Qwen4 speed up to a million tokens of context against llama.cpp, with quantization quality tests, in Japanese.
 
 ## Deep Dives
 
@@ -152,6 +157,7 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [strata-slim](https://github.com/LegendaryFire/strata-slim) - Builds stock Strata releases without the desktop extras, for Docker or Compose on CUDA and ROCm.
 - [terraform-aws-strata](https://github.com/b1tninja/terraform-aws-strata) - A Terraform module for running Strata on AWS EC2.
 - [sok](https://github.com/Ninnix/sok) - Runs Strata on Kaggle's free dual T4 GPUs.
+- [strata-p100-deployment](https://github.com/NYCU-WinLab/strata-p100-deployment) - A lab's production service on four Tesla P100 cards under ZFS, with systemd scripts, decision records, and A/B measurements.
 
 ## Forks and Distributions
 
@@ -173,17 +179,17 @@ The documentation lives in the repository's `docs` folder, with README translati
 - [Strata-rdna3](https://github.com/nicejunjie/Strata-rdna3) - RDNA3 and dual 7900 XTX support with its own kernels and Windows tensor parallelism.
 - [Carnelian](https://github.com/android-imdad/Carnelian) - An RX 7900 XTX fork that matches upstream output by default and adds EXL3 experts.
 - [Strata-gfx1030](https://github.com/jstamagal/Strata-gfx1030) - RDNA2 kernels for the RX 6000 series and PRO V620.
-- [Strata-AMD-Maxxing](https://github.com/Tamanekokko/Strata-AMD-Maxxing) - RDNA4 kernels and two-card tensor parallelism.
 - [strata-gfx906](https://github.com/webzone/strata-gfx906) - AMD MI50 and MI60 support, tracking upstream releases.
 - [strata-mi50](https://github.com/VlDubr/strata-mi50) - Four MI50 32 GB cards in tensor parallel.
 - [Strata-DualGPU](https://github.com/Hardin22/Strata-DualGPU) - Two NVIDIA GPUs with only 32 GB of RAM, plus a fine-tuned draft layer.
 - [strata-ampere](https://github.com/zongxinqian/strata-ampere) - Tensor and expert parallelism for two modded RTX 3080 20 GB cards.
 - [4gbVramStrata](https://github.com/RandoTeam/4gbVramStrata) - Runs 35B to 40B MoE models on 4 GB laptop GPUs.
 - [DACAN](https://github.com/tirex999/DACAN) - Runs Flash-Next and Swift 1.5 on any RTX 20 to 50 series card, documented in English and Russian.
-- [Strata-intel-sycl-windows](https://github.com/NeneNyann/Strata-intel-sycl-windows) - A native Windows SYCL build for Intel Arc, with GPU vision.
 - [Strata_Windows_IntelB60](https://github.com/Sciencetastic/Strata_Windows_IntelB60) - A native Windows SYCL build tested on two Arc Pro B60 cards.
 - [strata-inference-orin](https://github.com/calvinvette/strata-inference-orin) - A Jetson AGX Orin port.
 - [Strata-AC922](https://github.com/eelgaev/Strata-AC922) - An IBM Power AC922 port for POWER9 with NVLink V100s.
+- [strata-qwen4](https://github.com/jordan01236/strata-qwen4) - A patch for Unsloth's Qwen4 files with the MTP draft head, tuned for RDNA3 and RDNA4 Radeon cards, with speed and KL measurements.
+- [strata-ps5](https://github.com/armen181/strata-ps5) - Qwen4 with a 256K context on a PlayStation 5 running Linux, with an engine patch for its gfx1013 GPU.
 
 ## Related Engines
 
